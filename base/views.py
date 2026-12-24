@@ -87,12 +87,16 @@ def room(request, pk):
     participants = room.participants.all()
 
     if request.method == 'POST':
-        message = Message.objects.create(
-            user = request.user,
-            room = room,
-            message = request.POST.get('body')
-        )
-        room.participants.add(request.user)
+        if not request.user.is_authenticated:
+            return redirect('login')
+        body = (request.POST.get('body') or '').strip()
+        if body:
+            Message.objects.create(
+                user=request.user,
+                room=room,
+                message=body,
+            )
+            room.participants.add(request.user)
         return redirect('room', pk=room.id)
     
     context_dict = {'room': room, 'room_messages': room_messages, 'participants': participants}
@@ -142,6 +146,7 @@ def updateRoom(request, pk):
         room.name = request.POST.get('name')
         room.topic = topic
         room.description = request.POST.get('description')
+        room.save()
         return redirect('home')
 
     context_dict = {'form': form, 'topics': topics, 'room': room}
