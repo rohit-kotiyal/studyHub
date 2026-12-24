@@ -118,10 +118,14 @@
             </div>
           </div>
           <div class="room__message">
-            <form action="" method="POST">
-              {% csrf_token %}
-              <input name="body" placeholder="Write your message here..." />
-            </form>
+            {% if request.user.is_authenticated %}
+              <form action="" method="POST">
+                {% csrf_token %}
+                <input name="body" placeholder="Write your message here..." />
+              </form>
+            {% else %}
+              <a href="{% url 'login' %}" class="btn btn--main">Login to join the conversation</a>
+            {% endif %}
           </div>
         </div>
         <!-- Room End -->
@@ -146,7 +150,6 @@
         <!--  End -->
       </div>
     </main>
-    <script src="script.js"></script>
 
 
 {% endblock content %}
