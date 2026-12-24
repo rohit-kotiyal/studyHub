@@ -1,42 +1,60 @@
-
 {% extends 'main.html' %}
+
+{% block title %}Edit Profile — StudyHub{% endblock %}
 
 {% block content %}
   <main class="update-account layout">
-        <div class="container">
-            <div class="layout__box">
-                <div class="layout__boxHeader">
-                    <div class="layout__boxTitle">
-                        <a href="{{request.META.HTTP_REFERER}}">
-                            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32" height="32"
-                                viewBox="0 0 32 32">
-                                <title>arrow-left</title>
-                                <path
-                                    d="M13.723 2.286l-13.723 13.714 13.719 13.714 1.616-1.611-10.96-10.96h27.625v-2.286h-27.625l10.965-10.965-1.616-1.607z">
-                                </path>
-                            </svg>
-                        </a>
-                        <h3>Edit your profile</h3>
-                    </div>
-                </div>
-                <div class="layout__body">
-                    <form class="form" action="" method="POST" enctype="multipart/form-data">
-                      {% csrf_token %}
-                      {% for field in form %}
-                        <div class="form__group">
-                            <label for="profile_pic">{{field.label}}</label>
-                            {{field}}
-                        </div>
-                      {% endfor %}
-                      <div class="form__action">
-                          <a class="btn btn--dark" href="{{request.META.HTTP_REFERER}}">Cancel</a>
-                          <button class="btn btn--main" type="submit">Update</button>
-                      </div>
-                    </form>
-                </div>
+    <div class="container">
+      <div class="layout__box">
+        <div class="layout__boxHeader">
+          <div class="layout__boxTitle">
+            <a href="{% url 'user-profile' request.user.id %}" aria-label="Back to profile">
+              <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M13.723 2.286l-13.723 13.714 13.719 13.714 1.616-1.611-10.96-10.96h27.625v-2.286h-27.625l10.965-10.965-1.616-1.607z"></path>
+              </svg>
+            </a>
+            <h3>Edit your profile</h3>
+          </div>
+        </div>
+        <div class="layout__body">
+          <form class="form" action="{% url 'update-user' %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="form__errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="avatar-upload">
+              <div class="avatar avatar--large">
+                <img id="preview-avatar" src="{{ request.user.avatar_url }}" alt="Current avatar" />
+              </div>
+              <span class="help-text">Select a new photo below to preview (max 5 MB)</span>
             </div>
+
+            {% for field in form %}
+              <div class="form__group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                  <div class="form__errors">{{ field.errors }}</div>
+                {% endif %}
+                {% if field.help_text %}
+                  <small class="help-text">{{ field.help_text|safe }}</small>
+                {% endif %}
+              </div>
+            {% endfor %}
+
+            <div class="form__action">
+              <a class="btn btn--dark" href="{% url 'user-profile' request.user.id %}">Cancel</a>
+              <button class="btn btn--main" type="submit">Update Profile</button>
+            </div>
+          </form>
+
+          <div class="auth__action">
+            <a href="{% url 'password_change' %}" class="btn btn--link">Change your password</a>
+          </div>
         </div>
       </div>
-    </main>
-
+    </div>
+  </main>
 {% endblock content %}

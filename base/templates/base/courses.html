@@ -1,0 +1,110 @@
+{% extends 'main.html' %}
+
+{% block title %}Courses — StudyHub{% endblock %}
+
+{% block content %}
+  <main class="courses-page">
+    <div class="container">
+      <section class="courses-hero">
+        <div>
+          <div class="hero-card__badge">Structured Learning Tracks</div>
+          <h1>Explore StudyHub Courses</h1>
+          <p>Follow curated lessons, save free official resources, and jump directly into topic study rooms.</p>
+        </div>
+        <a class="nav-btn nav-btn--primary" href="{% url 'create-course' %}">+ Add Course</a>
+      </section>
+
+      <form action="{% url 'courses' %}" method="GET" class="course-filters">
+        <div class="course-filters__search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M32 30.586l-10.845-10.845c1.771-2.092 2.845-4.791 2.845-7.741 0-6.617-5.383-12-12-12s-12 5.383-12 12c0 6.617 5.383 12 12 12 2.949 0 5.649-1.074 7.741-2.845l10.845 10.845 1.414-1.414zM12 22c-5.514 0-10-4.486-10-10s4.486-10 10-10c5.514 0 10 4.486 10 10s-4.486 10-10 10z"></path>
+          </svg>
+          <input name="q" value="{{ q|default:'' }}" placeholder="Search courses by title or topic..." aria-label="Search courses" />
+        </div>
+
+        <select name="topic" aria-label="Filter by topic" class="filter-select">
+          <option value="">All Topics</option>
+          {% for topic in topics %}
+            <option value="{{ topic.name }}"{% if topic_filter|lower == topic.name|lower %} selected{% endif %}>{{ topic.name }}</option>
+          {% endfor %}
+        </select>
+
+        <select name="difficulty" aria-label="Filter by difficulty" class="filter-select">
+          <option value="">All Levels</option>
+          <option value="beginner"{% if difficulty == 'beginner' %} selected{% endif %}>Beginner</option>
+          <option value="intermediate"{% if difficulty == 'intermediate' %} selected{% endif %}>Intermediate</option>
+          <option value="advanced"{% if difficulty == 'advanced' %} selected{% endif %}>Advanced</option>
+        </select>
+
+        <button type="submit" class="nav-btn nav-btn--primary">Filter</button>
+        {% if q or topic_filter or difficulty %}
+          <a href="{% url 'courses' %}" class="nav-btn nav-btn--ghost">Reset</a>
+        {% endif %}
+      </form>
+
+      <div class="course-count">{{ course_count }} course{{ course_count|pluralize }} found</div>
+
+      <div class="course-grid">
+        {% for course in courses %}
+          <article class="course-card">
+            <a href="{% url 'course-detail' course.id %}" class="course-card__banner accent--{{ course.accent_color }}">
+              {% if course.thumbnail_url %}
+                <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" />
+              {% else %}
+                <span class="course-card__bannerTag">{{ course.topic.name|default:"Course" }}</span>
+              {% endif %}
+            </a>
+            <div class="course-card__body">
+              <div class="course-card__badges">
+                <span class="difficulty-badge difficulty--{{ course.difficulty }}">{{ course.get_difficulty_display }}</span>
+                {% if course.id in enrolled_ids %}
+                  <span class="enrolled-badge">Enrolled</span>
+                {% endif %}
+              </div>
+              <h3 class="course-card__title">
+                <a href="{% url 'course-detail' course.id %}">{{ course.title }}</a>
+              </h3>
+              <p class="course-card__desc">{{ course.description|truncatechars:120 }}</p>
+
+              <div class="course-card__meta">
+                <span>{{ course.lesson_count }} lesson{{ course.lesson_count|pluralize }}</span>
+                <span>&middot;</span>
+                <span>{{ course.estimated_hours }} hrs</span>
+                <span>&middot;</span>
+                <span>{{ course.enrolled_count }} learner{{ course.enrolled_count|pluralize }}</span>
+              </div>
+
+              <div class="course-card__footer">
+                <span class="course-card__creator">
+                  {% if course.creator %}by @{{ course.creator.username }}{% else %}StudyHub Team{% endif %}
+                </span>
+                <a href="{% url 'course-detail' course.id %}" class="room-card__open">View Course &rarr;</a>
+              </div>
+            </div>
+          </article>
+        {% empty %}
+          <div class="empty-state course-grid__empty">
+            <h3>No courses match your filters</h3>
+            <p>Try resetting your search or create a brand new course for the community.</p>
+            <div class="hero-card__actions" style="justify-content: center;">
+              <a class="nav-btn nav-btn--ghost" href="{% url 'courses' %}">View all courses</a>
+              <a class="nav-btn nav-btn--primary" href="{% url 'create-course' %}">+ Add Course</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if page_obj.has_other_pages %}
+        <nav class="pagination" aria-label="Course pages">
+          {% if page_obj.has_previous %}
+            <a class="nav-btn nav-btn--ghost" href="?page={{ page_obj.previous_page_number }}&q={{ q|urlencode }}&topic={{ topic_filter|urlencode }}&difficulty={{ difficulty }}">&larr; Prev</a>
+          {% endif %}
+          <span class="pagination__info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+          {% if page_obj.has_next %}
+            <a class="nav-btn nav-btn--ghost" href="?page={{ page_obj.next_page_number }}&q={{ q|urlencode }}&topic={{ topic_filter|urlencode }}&difficulty={{ difficulty }}">Next &rarr;</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </div>
+  </main>
+{% endblock content %}

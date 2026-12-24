@@ -1,69 +1,102 @@
-// // Actions:
-
-// const closeButton = `<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-// <title>remove</title>
-// <path d="M27.314 6.019l-1.333-1.333-9.98 9.981-9.981-9.981-1.333 1.333 9.981 9.981-9.981 9.98 1.333 1.333 9.981-9.98 9.98 9.98 1.333-1.333-9.98-9.98 9.98-9.981z"></path>
-// </svg>
-// `;
-// const menuButton = `<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-// <title>ellipsis-horizontal</title>
-// <path d="M16 7.843c-2.156 0-3.908-1.753-3.908-3.908s1.753-3.908 3.908-3.908c2.156 0 3.908 1.753 3.908 3.908s-1.753 3.908-3.908 3.908zM16 1.98c-1.077 0-1.954 0.877-1.954 1.954s0.877 1.954 1.954 1.954c1.077 0 1.954-0.877 1.954-1.954s-0.877-1.954-1.954-1.954z"></path>
-// <path d="M16 19.908c-2.156 0-3.908-1.753-3.908-3.908s1.753-3.908 3.908-3.908c2.156 0 3.908 1.753 3.908 3.908s-1.753 3.908-3.908 3.908zM16 14.046c-1.077 0-1.954 0.877-1.954 1.954s0.877 1.954 1.954 1.954c1.077 0 1.954-0.877 1.954-1.954s-0.877-1.954-1.954-1.954z"></path>
-// <path d="M16 31.974c-2.156 0-3.908-1.753-3.908-3.908s1.753-3.908 3.908-3.908c2.156 0 3.908 1.753 3.908 3.908s-1.753 3.908-3.908 3.908zM16 26.111c-1.077 0-1.954 0.877-1.954 1.954s0.877 1.954 1.954 1.954c1.077 0 1.954-0.877 1.954-1.954s-0.877-1.954-1.954-1.954z"></path>
-// </svg>
-// `;
-
-// const actionButtons = document.querySelectorAll('.action-button');
-
-// if (actionButtons) {
-//   actionButtons.forEach(button => {
-//     button.addEventListener('click', () => {
-//       const buttonId = button.dataset.id;
-//       let popup = document.querySelector(`.popup-${buttonId}`);
-//       console.log(popup);
-//       if (popup) {
-//         button.innerHTML = menuButton;
-//         return popup.remove();
-//       }
-
-//       const deleteUrl = button.dataset.deleteUrl;
-//       const editUrl = button.dataset.editUrl;
-//       button.innerHTML = closeButton;
-
-//       popup = document.createElement('div');
-//       popup.classList.add('popup');
-//       popup.classList.add(`popup-${buttonId}`);
-//       popup.innerHTML = `<a href="${editUrl}">Edit</a>
-//       <form action="${deleteUrl}" method="delete">
-//         <button type="submit">Delete</button>
-//       </form>`;
-//       button.insertAdjacentElement('afterend', popup);
-//     });
-//   });
-// }
-
-// Menu
-
+// Account dropdown menu with click-outside and Escape close
 const dropdownMenu = document.querySelector(".dropdown-menu");
 const dropdownButton = document.querySelector(".dropdown-button");
 
-if (dropdownButton) {
-  dropdownButton.addEventListener("click", () => {
-    dropdownMenu.classList.toggle("show");
+if (dropdownButton && dropdownMenu) {
+  const closeDropdown = () => {
+    dropdownMenu.classList.remove("show");
+    dropdownButton.setAttribute("aria-expanded", "false");
+  };
+
+  dropdownButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isOpen = dropdownMenu.classList.toggle("show");
+    dropdownButton.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!dropdownMenu.contains(event.target) && !dropdownButton.contains(event.target)) {
+      closeDropdown();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeDropdown();
+    }
   });
 }
 
-// Upload Image
+// Live avatar preview
 const photoInput = document.querySelector("#avatar");
 const photoPreview = document.querySelector("#preview-avatar");
-if (photoInput)
-  photoInput.onchange = () => {
-    const [file] = photoInput.files;
+if (photoInput && photoPreview) {
+  photoInput.addEventListener("change", () => {
+    const [file] = photoInput.files || [];
     if (file) {
       photoPreview.src = URL.createObjectURL(file);
     }
-  };
+  });
+}
 
-// Scroll to Bottom
-const conversationThread = document.querySelector(".room__box");
-if (conversationThread) conversationThread.scrollTop = conversationThread.scrollHeight;
+// Auto-scroll room conversation to latest message (bottom)
+const conversationThread = document.querySelector(".room__conversation .threads");
+const roomBox = document.querySelector(".room__box");
+if (conversationThread) {
+  conversationThread.scrollTop = conversationThread.scrollHeight;
+}
+if (roomBox) {
+  roomBox.scrollTop = roomBox.scrollHeight;
+}
+
+// Dismissible toast notifications (auto-dismiss after 5s)
+document.querySelectorAll(".toast").forEach((toast) => {
+  const closeBtn = toast.querySelector(".toast__close");
+  const removeToast = () => {
+    toast.classList.add("toast--hiding");
+    setTimeout(() => toast.remove(), 250);
+  };
+  if (closeBtn) {
+    closeBtn.addEventListener("click", removeToast);
+  }
+  setTimeout(removeToast, 5000);
+});
+
+// Copy room share link
+document.querySelectorAll(".copy-link-btn").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const url = button.dataset.url || window.location.href;
+    const originalText = button.textContent;
+    try {
+      await navigator.clipboard.writeText(url);
+      button.textContent = "Copied!";
+    } catch {
+      const temp = document.createElement("input");
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      temp.remove();
+      button.textContent = "Copied!";
+    }
+    setTimeout(() => {
+      button.textContent = originalText;
+    }, 1800);
+  });
+});
+
+// Submit room chat textarea on Enter (Shift+Enter inserts newline)
+const messageForm = document.querySelector(".room__messageForm");
+if (messageForm) {
+  const textarea = messageForm.querySelector("textarea");
+  if (textarea) {
+    textarea.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        if (textarea.value.trim()) {
+          messageForm.submit();
+        }
+      }
+    });
+  }
+}
