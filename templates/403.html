@@ -1,0 +1,23 @@
+{% extends 'main.html' %}
+
+{% block title %}403 Forbidden — StudyHub{% endblock %}
+
+{% block content %}
+  <main class="layout error-page">
+    <div class="container">
+      <div class="layout__box">
+        <div class="layout__boxHeader">
+          <div class="layout__boxTitle">
+            <h3>Access Denied</h3>
+          </div>
+        </div>
+        <div class="layout__body error-page__body">
+          <div class="error-page__code">403</div>
+          <h2>You don't have permission to do that.</h2>
+          <p>{{ exception|default:"Only the owner or room host can perform this action." }}</p>
+          <a class="btn btn--main" href="{% url 'home' %}">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock content %}

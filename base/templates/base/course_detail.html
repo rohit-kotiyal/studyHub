@@ -1,0 +1,126 @@
+{% extends 'main.html' %}
+
+{% block title %}{{ course.title }} — StudyHub{% endblock %}
+
+{% block content %}
+  <main class="courses-page">
+    <div class="container">
+      <a href="{% url 'courses' %}" class="back-link">&larr; Back to all courses</a>
+
+      <section class="course-detail-hero accent--{{ course.accent_color }}">
+        <div class="course-detail-hero__content">
+          <div class="course-card__badges">
+            {% if course.topic %}
+              <span class="pill-badge">{{ course.topic.name }}</span>
+            {% endif %}
+            <span class="difficulty-badge difficulty--{{ course.difficulty }}">{{ course.get_difficulty_display }}</span>
+            <span class="meta-pill">{{ course.estimated_hours }} hrs</span>
+            <span class="meta-pill">{{ enrolled_count }} enrolled</span>
+          </div>
+
+          <h1>{{ course.title }}</h1>
+          <p class="course-detail-hero__desc">{{ course.description }}</p>
+          <p class="course-detail-hero__author">
+            Created by
+            {% if course.creator %}
+              <a href="{% url 'user-profile' course.creator.id %}">@{{ course.creator.username }}</a>
+            {% else %}
+              StudyHub Team
+            {% endif %}
+          </p>
+
+          <div class="course-detail-hero__actions">
+            {% if request.user.is_authenticated %}
+              {% if is_enrolled %}
+                <form action="{% url 'unenroll-course' course.id %}" method="POST" class="inline-form">
+                  {% csrf_token %}
+                  <button type="submit" class="nav-btn nav-btn--ghost">Enrolled &check; (Leave)</button>
+                </form>
+              {% else %}
+                <form action="{% url 'enroll-course' course.id %}" method="POST" class="inline-form">
+                  {% csrf_token %}
+                  <button type="submit" class="nav-btn nav-btn--primary">Enroll in Course</button>
+                </form>
+              {% endif %}
+            {% else %}
+              <a href="{% url 'login' %}?next={{ request.path }}" class="nav-btn nav-btn--primary">Log in to Enroll</a>
+            {% endif %}
+
+            {% if can_manage %}
+              <a href="{% url 'add-lesson' course.id %}" class="nav-btn nav-btn--ghost">+ Add Lesson</a>
+              <a href="{% url 'update-course' course.id %}" class="nav-btn nav-btn--ghost">Edit Course</a>
+              <a href="{% url 'delete-course' course.id %}" class="nav-btn nav-btn--danger">Delete</a>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+
+      <div class="course-detail-layout">
+        <!-- Lessons Column -->
+        <section class="panel-card">
+          <div class="section-head">
+            <div>
+              <h2>Course Lessons</h2>
+              <p>{{ lessons.count }} lesson{{ lessons.count|pluralize }} in this track</p>
+            </div>
+            {% if can_manage %}
+              <a href="{% url 'add-lesson' course.id %}" class="nav-btn nav-btn--ghost">+ Add Lesson</a>
+            {% endif %}
+          </div>
+
+          <div class="lesson-list">
+            {% for lesson in lessons %}
+              <div class="lesson-item">
+                <div class="lesson-item__num">{{ lesson.order }}</div>
+                <div class="lesson-item__content">
+                  <h3>{{ lesson.title }}</h3>
+                  {% if lesson.summary %}
+                    <p>{{ lesson.summary }}</p>
+                  {% endif %}
+                  <div class="lesson-item__actions">
+                    {% if lesson.resource_url %}
+                      <a href="{{ lesson.resource_url }}" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Open learning resource &nearr;
+                      </a>
+                    {% endif %}
+                    {% if can_manage %}
+                      <a href="{% url 'delete-lesson' lesson.id %}" class="lesson-delete-link">Remove</a>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% empty %}
+              <div class="empty-state empty-state--compact">
+                <p>No lessons added yet.{% if can_manage %} Click <strong>+ Add Lesson</strong> to start building the syllabus.{% endif %}</p>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+
+        <!-- Linked Study Rooms Sidebar -->
+        <aside class="panel-card">
+          <div class="section-head">
+            <div>
+              <h2>Study Rooms</h2>
+              <p>Discuss this course live</p>
+            </div>
+          </div>
+
+          <div class="linked-rooms">
+            {% for room in linked_rooms %}
+              <a href="{% url 'room' room.id %}" class="linked-room-item">
+                <strong>{{ room.name }}</strong>
+                <span>{{ room.participant_count }} member{{ room.participant_count|pluralize }} &middot; {{ room.message_count }} msg{{ room.message_count|pluralize }}</span>
+              </a>
+            {% empty %}
+              <div class="empty-state empty-state--compact">
+                <p>No linked study rooms yet.</p>
+              </div>
+            {% endfor %}
+            <a href="{% url 'create-room' %}" class="nav-btn nav-btn--ghost" style="width: 100%; justify-content: center; margin-top: 1rem;">+ Start a Room</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+{% endblock content %}

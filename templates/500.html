@@ -1,0 +1,23 @@
+{% extends 'main.html' %}
+
+{% block title %}500 Server Error — StudyHub{% endblock %}
+
+{% block content %}
+  <main class="layout error-page">
+    <div class="container">
+      <div class="layout__box">
+        <div class="layout__boxHeader">
+          <div class="layout__boxTitle">
+            <h3>Something Went Wrong</h3>
+          </div>
+        </div>
+        <div class="layout__body error-page__body">
+          <div class="error-page__code">500</div>
+          <h2>Unexpected server error.</h2>
+          <p>Please try again in a moment, or return to the home page.</p>
+          <a class="btn btn--main" href="{% url 'home' %}">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock content %}

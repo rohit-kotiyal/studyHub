@@ -1,59 +1,121 @@
 {% extends 'main.html' %}
 
-{% block content %}
+{% block title %}StudyHub — Courses &amp; Collaborative Study Rooms{% endblock %}
 
+{% block content %}
   <main class="layout layout--3">
     <div class="container">
-
       <!-- Topics Start -->
-       {% include 'base/topics_component.html' %}
+      {% include 'base/topics_component.html' %}
       <!-- Topics End -->
 
-          <!-- Room List Start -->
-          <div class="roomList">
-            <div class="mobile-menu">
-              <form action="{% url 'home' %}" method="GET" class="header__search">
-                <label>
-                  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-                    <title>search</title>
-                    <path
-                      d="M32 30.586l-10.845-10.845c1.771-2.092 2.845-4.791 2.845-7.741 0-6.617-5.383-12-12-12s-12 5.383-12 12c0 6.617 5.383 12 12 12 2.949 0 5.649-1.074 7.741-2.845l10.845 10.845 1.414-1.414zM12 22c-5.514 0-10-4.486-10-10s4.486-10 10-10c5.514 0 10 4.486 10 10s-4.486 10-10 10z"
-                    ></path>
-                  </svg>
-                  <input name="q" placeholder="Search for posts" />
-                </label>
-              </form>
-              <div class="mobile-menuItems">
-                <a class="btn btn--main btn--pill" href="{% url 'topics' %}">Browse Topics</a>
-                <a class="btn btn--main btn--pill" href="{% url 'activity' %}">Recent Activities</a>
-              </div>
-            </div>
-            <div class="roomList__header">
-              <div>
-                <h2>Study Room</h2>
-                <p>{{ room_count }} Rooms available</p>
-              </div>
-              <a class="btn btn--main" href="{% url 'create-room' %}">
-                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-                  <title>add</title>
-                  <path
-                    d="M16.943 0.943h-1.885v14.115h-14.115v1.885h14.115v14.115h1.885v-14.115h14.115v-1.885h-14.115v-14.115z"
-                  ></path>
-                </svg>
-                Create Room
-              </a>
-            </div>
-
-            {% include 'base/room_component.html' %}
-
+      <!-- Main Feed Start -->
+      <div class="roomList">
+        <div class="mobile-menu">
+          <form action="{% url 'home' %}" method="GET" class="site-search site-search--mobile">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                d="M32 30.586l-10.845-10.845c1.771-2.092 2.845-4.791 2.845-7.741 0-6.617-5.383-12-12-12s-12 5.383-12 12c0 6.617 5.383 12 12 12 2.949 0 5.649-1.074 7.741-2.845l10.845 10.845 1.414-1.414zM12 22c-5.514 0-10-4.486-10-10s4.486-10 10-10c5.514 0 10 4.486 10 10s-4.486 10-10 10z"
+              ></path>
+            </svg>
+            <input name="q" value="{{ q|default:'' }}" placeholder="Search rooms, topics..." />
+          </form>
+          <div class="mobile-menuItems">
+            <a class="nav-btn nav-btn--ghost" href="{% url 'courses' %}">Courses</a>
+            <a class="nav-btn nav-btn--ghost" href="{% url 'topics' %}">Topics</a>
+            <a class="nav-btn nav-btn--ghost" href="{% url 'activity' %}">Activity</a>
           </div>
-          <!-- Room List End -->
-
-          <!-- Activities Start -->
-            {% include 'base/activity_component.html' %}
-          <!-- Activities End -->
         </div>
-    </main>
+
+        {% if not request.user.is_authenticated and not q %}
+          <section class="hero-card">
+            <div class="hero-card__badge">Collaborative Learning Platform</div>
+            <h1>Learn faster with structured courses &amp; study rooms</h1>
+            <p class="hero-card__text">
+              Explore curated beginner-to-intermediate courses, join topic-based discussion rooms, and ask questions alongside other learners.
+            </p>
+            <div class="hero-card__actions">
+              <a class="nav-btn nav-btn--primary" href="{% url 'register' %}">Create free account</a>
+              <a class="nav-btn nav-btn--ghost" href="{% url 'courses' %}">Explore Courses</a>
+            </div>
+            <div class="how-steps">
+              <div class="how-step"><span>1</span> Pick a topic</div>
+              <div class="how-step"><span>2</span> Enroll in a course</div>
+              <div class="how-step"><span>3</span> Discuss in a room</div>
+            </div>
+          </section>
+        {% endif %}
+
+        {% if featured_courses and not q %}
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <h2>Featured Courses</h2>
+                <p>{{ total_courses_count }} structured learning track{{ total_courses_count|pluralize }}</p>
+              </div>
+              <a href="{% url 'courses' %}" class="section-head__link">View all &rarr;</a>
+            </div>
+            <div class="mini-course-grid">
+              {% for course in featured_courses %}
+                <a href="{% url 'course-detail' course.id %}" class="mini-course-card accent--{{ course.accent_color }}">
+                  <div class="mini-course-card__top">
+                    <span class="pill-badge">{{ course.topic.name|default:"General" }}</span>
+                    <span class="difficulty-badge difficulty--{{ course.difficulty }}">{{ course.get_difficulty_display }}</span>
+                  </div>
+                  <h3>{{ course.title }}</h3>
+                  <div class="mini-course-card__meta">
+                    <span>{{ course.lesson_count }} lesson{{ course.lesson_count|pluralize }}</span>
+                    <span>&middot;</span>
+                    <span>{{ course.estimated_hours }}h</span>
+                  </div>
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+
+        <section class="section-block">
+          <div class="roomList__header">
+            <div>
+              <h2>Study Rooms</h2>
+              <p>{{ room_count }} active room{{ room_count|pluralize }}</p>
+            </div>
+            <a class="nav-btn nav-btn--primary" href="{% url 'create-room' %}">+ Create Room</a>
+          </div>
+
+          <div class="feed-controls">
+            <div class="sort-tabs" role="tablist" aria-label="Sort rooms">
+              <a href="{% url 'home' %}?sort=recent{% if q %}&q={{ q|urlencode }}{% endif %}" class="sort-tab{% if sort == 'recent' %} active{% endif %}">Recent</a>
+              <a href="{% url 'home' %}?sort=popular{% if q %}&q={{ q|urlencode }}{% endif %}" class="sort-tab{% if sort == 'popular' %} active{% endif %}">Popular</a>
+              <a href="{% url 'home' %}?sort=active{% if q %}&q={{ q|urlencode }}{% endif %}" class="sort-tab{% if sort == 'active' %} active{% endif %}">Most Active</a>
+            </div>
+            {% if q %}
+              <a href="{% url 'home' %}" class="filter-pill" title="Clear search filter">
+                Filter: <strong>{{ q }}</strong> &times;
+              </a>
+            {% endif %}
+          </div>
+
+          {% include 'base/room_component.html' %}
+
+          {% if page_obj.has_other_pages %}
+            <nav class="pagination" aria-label="Room list pages">
+              {% if page_obj.has_previous %}
+                <a class="nav-btn nav-btn--ghost" href="?page={{ page_obj.previous_page_number }}&sort={{ sort }}{% if q %}&q={{ q|urlencode }}{% endif %}">&larr; Prev</a>
+              {% endif %}
+              <span class="pagination__info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+              {% if page_obj.has_next %}
+                <a class="nav-btn nav-btn--ghost" href="?page={{ page_obj.next_page_number }}&sort={{ sort }}{% if q %}&q={{ q|urlencode }}{% endif %}">Next &rarr;</a>
+              {% endif %}
+            </nav>
+          {% endif %}
+        </section>
+      </div>
+      <!-- Main Feed End -->
+
+      <!-- Activities Start -->
+      {% include 'base/activity_component.html' %}
+      <!-- Activities End -->
+    </div>
+  </main>
 {% endblock content %}
-
-

@@ -1210,5 +1210,437 @@ a {
   display: block;
   font-weight: 500;
   color: var(--color-main);
+  font-weight: 1.4rem;
+}
+
+
+/*========== StudyHub Polish & New Components ==========*/
+
+.btn--sm {
+  padding: 0.6rem 1.4rem;
+  font-size: 1.35rem;
+}
+
+.btn--danger {
+  background-color: var(--color-error);
+  color: #fff;
+}
+
+.inline-form {
+  display: inline-flex;
+  margin: 0;
+}
+
+.muted {
+  color: var(--color-gray);
+  font-style: italic;
+}
+
+/* Navbar auth links */
+.header__authLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.header__loginLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--color-light);
+  font-weight: 500;
+}
+
+.header__loginLink img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+}
+
+.dropdown-link--danger {
+  color: #ff8b66;
+}
+
+/* Toasts / Flash messages */
+.toast-container {
+  position: fixed;
+  top: 9rem;
+  right: 2rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 38rem;
+  width: calc(100% - 4rem);
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.2rem 1.6rem;
+  border-radius: 8px;
+  background-color: var(--color-dark);
+  color: var(--color-light);
+  border-left: 4px solid var(--color-main);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast--success {
+  border-left-color: var(--color-success);
+}
+
+.toast--error {
+  border-left-color: var(--color-error);
+}
+
+.toast--warning {
+  border-left-color: #f5b942;
+}
+
+.toast--hiding {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.toast__close {
+  background: none;
+  border: none;
+  color: var(--color-light-gray);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.2rem;
+}
+
+.toast__close:hover {
+  color: #fff;
+}
+
+/* Hero banner for logged-out visitors */
+.hero-banner {
+  background: linear-gradient(135deg, var(--color-dark) 0%, #34364a 100%);
+  border: 1px solid var(--color-dark-medium);
+  border-radius: 8px;
+  padding: 2rem 2.4rem;
+  margin-bottom: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.hero-banner h2 {
+  color: var(--color-light);
+  font-size: 2.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.hero-banner p {
+  color: var(--color-light-gray);
+  font-size: 1.45rem;
+}
+
+.hero-banner__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Feed sorting & filter pill */
+.feed-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.8rem;
+}
+
+.sort-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.sort-tab {
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  background-color: var(--color-dark);
+  color: var(--color-light-gray);
+  font-size: 1.3rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.sort-tab:hover {
+  color: var(--color-light);
+}
+
+.sort-tab.active {
+  background-color: var(--color-main);
+  color: var(--color-dark);
+  font-weight: 700;
+}
+
+.filter-pill {
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  background-color: rgba(113, 198, 221, 0.15);
+  border: 1px solid var(--color-main);
+  color: var(--color-main);
+  font-size: 1.3rem;
+}
+
+/* Room card description */
+.roomListRoom__desc {
+  color: var(--color-light-gray);
+  font-size: 1.4rem;
+  margin-top: 0.6rem;
+  line-height: 1.5;
+}
+
+/* Room view enhancements */
+.room__topRight {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.copy-link-btn {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+  border: 1px solid var(--color-dark-medium);
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copy-link-btn:hover {
+  border-color: var(--color-main);
+  color: var(--color-main);
+}
+
+.room__details {
+  color: var(--color-light);
+  font-size: 1.45rem;
+  margin: 1rem 0;
+  line-height: 1.6;
+}
+
+.host-badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 4px;
+  background-color: rgba(113, 198, 221, 0.2);
+  color: var(--color-main);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.thread__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.thread__actionLink {
+  font-size: 1.25rem;
+  color: var(--color-light-gray);
+}
+
+.thread__actionLink:hover {
+  color: var(--color-main);
+  text-decoration: underline;
+}
+
+.room__messageForm {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.room__messageForm textarea {
+  flex: 1;
+  resize: none;
+  min-height: 4.4rem;
+  max-height: 12rem;
+  background-color: var(--color-dark-medium);
+  color: var(--color-light);
+  border: 1px solid var(--color-dark-light);
+  border-radius: 6px;
+  padding: 1rem 1.4rem;
+  font-size: 1.4rem;
+  outline: none;
+}
+
+.room__messageForm textarea:focus {
+  border-color: var(--color-main);
+}
+
+.room__loginPrompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1rem 1.4rem;
+  background-color: var(--color-dark-medium);
+  border-radius: 6px;
+  color: var(--color-light);
   font-size: 1.4rem;
 }
+
+/* Profile stats */
+.profile__stats {
+  display: flex;
+  justify-content: center;
+  gap: 1.8rem;
+  margin: 1rem 0 1.4rem;
+  font-size: 1.35rem;
+  color: var(--color-light-gray);
+}
+
+.profile__stats strong {
+  color: var(--color-light);
+}
+
+/* Form errors, help text, avatar preview */
+.form__errors,
+.errorlist {
+  color: #ff8b66;
+  font-size: 1.3rem;
+  margin-top: 0.4rem;
+  list-style: none;
+}
+
+.help-text {
+  display: block;
+  color: var(--color-gray);
+  font-size: 1.25rem;
+  margin-top: 0.4rem;
+}
+
+.help-text ul {
+  padding-left: 1.6rem;
+  margin-top: 0.3rem;
+}
+
+.avatar-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
+}
+
+/* Empty states */
+.empty-state {
+  background-color: var(--color-dark);
+  border-radius: 8px;
+  padding: 3.2rem 2rem;
+  text-align: center;
+  color: var(--color-light-gray);
+}
+
+.empty-state h3 {
+  color: var(--color-light);
+  margin-bottom: 0.6rem;
+}
+
+.empty-state p {
+  margin-bottom: 1.4rem;
+}
+
+.empty-state--compact {
+  padding: 1.8rem 1.2rem;
+  background-color: transparent;
+}
+
+.empty-state--compact p {
+  margin-bottom: 0;
+}
+
+.topics__empty {
+  color: var(--color-gray);
+  font-size: 1.35rem;
+  padding: 0.6rem 0;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-top: 2.4rem;
+}
+
+.pagination__info {
+  color: var(--color-light-gray);
+  font-size: 1.35rem;
+}
+
+/* Error & confirmation pages */
+.error-page__body {
+  text-align: center;
+  padding: 3.2rem 2.4rem;
+}
+
+.error-page__code {
+  font-size: 6rem;
+  font-weight: 700;
+  color: var(--color-main);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.error-page__body h2 {
+  color: var(--color-light);
+  margin-bottom: 0.8rem;
+}
+
+.error-page__body p {
+  color: var(--color-light-gray);
+  margin-bottom: 2rem;
+}
+
+/* Keyboard focus visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+}
+
+/* Responsive tweaks */
+@media only screen and (max-width: 600px) {
+  .room__topRight {
+    gap: 0.6rem;
+  }
+
+  .copy-link-btn {
+    display: none;
+  }
+
+  .room__messageForm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .room__loginPrompt {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+/*==============================================================
+=>  StudyHub v3 — Modern Slate Design System & Course Library

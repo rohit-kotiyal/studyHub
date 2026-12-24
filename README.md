@@ -1,95 +1,97 @@
 # 📚 StudyHub
 
-StudyHub is a collaborative learning platform inspired by Discord-style
-communities. It allows learners to connect, create study rooms, discuss
-topics, share knowledge, and grow together in a focused environment.
+StudyHub is a collaborative learning platform built with Django. Learners can create topic-based study rooms, join discussions, share knowledge, and manage their profiles in a clean, responsive interface.
 
-------------------------------------------------------------------------
+---
 
 ## 🚀 Features
 
--   🔐 User authentication (Login / Register)
--   💬 Create & join study rooms
--   🧠 Topic-based discussions
--   🔍 Search rooms and topics
--   👤 User profiles
--   📱 Responsive design
+- 🔐 Email-based authentication (Login, Register, Logout, Password Change & Reset)
+- 💬 Create, edit, delete, join, and leave study rooms
+- 🧵 Chronological room chat with message editing, host moderation, and live link sharing
+- 🧠 Topic browsing with case-insensitive deduplication and accurate room counts
+- 🔍 Search by room, topic, description, or host with sorting (`Recent`, `Popular`, `Most Active`) and pagination
+- 👤 User profiles with avatar upload/preview, bio, stats, and Hosted/Joined room tabs
+- 🔔 Toast notifications and custom `403`, `404`, and `500` error pages
+- 🛠️ Customized Django Admin (`UserAdmin`, rooms, topics, messages)
+- ✅ Automated test suite covering core flows and permissions
 
-------------------------------------------------------------------------
+---
 
 ## 🛠️ Tech Stack
 
--   **Backend:** Django
--   **Frontend:** HTML, CSS, Django Templates
--   **Database:** SQLite (default)
--   **Version Control:** Git & GitHub
+- **Backend:** Django 5.2, Pillow
+- **Frontend:** HTML, CSS, Vanilla JavaScript, Django Templates
+- **Database:** SQLite (development)
 
-------------------------------------------------------------------------
+---
 
-## 📂 Project Repository
+## ⚙️ Local Setup
 
-🔗 **GitHub Link:**\
-https://github.com/rohit-kotiyal/studyHub
+### 1. Clone the repository
 
-------------------------------------------------------------------------
-
-## ⚙️ Installation & Setup
-
-### 1️⃣ Clone the Repository
-
-``` bash
+```bash
 git clone https://github.com/rohit-kotiyal/studyHub.git
 cd studyHub
 ```
 
-### 2️⃣ Create a Virtual Environment
+### 2. Create and activate a virtual environment
 
-``` bash
-pip install virtualenv
-virtualenv envname
-envname\Scripts\activate
+```bash
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS / Linux:
+source .venv/bin/activate
 ```
 
-### 3️⃣ Install Dependencies
+### 3. Install dependencies
 
-``` bash
+```bash
 pip install -r requirements.txt
 ```
 
-### 4️⃣ Run the Application
+### 4. Configure environment variables (optional for local dev)
 
-``` bash
+Copy `.env.example` to `.env` when deploying to production and set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, and `DJANGO_ALLOWED_HOSTS`.
+
+### 5. Run migrations and start the server
+
+```bash
+python manage.py migrate
+python manage.py createsuperuser  # optional, for /admin/
 python manage.py runserver
 ```
 
-⚠️ The development server will start at:\
-**http://127.0.0.1:8000/**
+Visit **http://127.0.0.1:8000/**.
 
-------------------------------------------------------------------------
+---
 
-## 📌 Usage
+## 🧪 Running Tests
 
--   Register or log in
--   Create or join study rooms
--   Participate in discussions
--   Learn and grow together
+```bash
+python manage.py test
+```
 
-------------------------------------------------------------------------
+---
 
-## 🤝 Contributing
+## 📂 Project Structure
 
-Contributions are welcome!\
-Fork the repo, create a branch, and submit a pull request.
+```text
+studyHub/
+├── base/               # Main Django app (models, views, forms, admin, tests, templates)
+├── studyhub/           # Project settings, URLs, WSGI/ASGI
+├── templates/          # Global layout, navbar, and error templates
+├── static/             # CSS, JavaScript, icons, default avatar, favicon
+├── media/              # User-uploaded avatars (gitignored)
+├── manage.py
+├── requirements.txt
+├── .env.example
+└── .gitignore
+```
 
-------------------------------------------------------------------------
-
-## 📄 License
-
-This project is for educational purposes only.
-
-------------------------------------------------------------------------
+---
 
 ## ✨ Author
 
-**Rohit Kotiyal**\
-🔗 GitHub: https://github.com/rohit-kotiyal
+**Rohit Kotiyal** — https://github.com/rohit-kotiyal

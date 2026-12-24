@@ -5,29 +5,47 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="StudyHub — structured courses and collaborative study rooms to help you learn faster together." />
     <link rel="shortcut icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon" />
-    <link rel="stylesheet" href="{% static 'styles/style.css' %}" />
-    <title>StudyHub - Find study partners around the world!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}?v=4" />
+    <title>{% block title %}StudyHub — Learn Together{% endblock %}</title>
   </head>
 
   <body>
-    
     {% include 'navbar.html' %}
-    
+
     {% if messages %}
-        <ul class="messages">
+      <div class="toast-container" aria-live="polite">
         {% for message in messages %}
-        <li>{{ message }}</li>
+          <div class="toast toast--{{ message.tags|default:'info' }}" role="alert">
+            <span>{{ message }}</span>
+            <button type="button" class="toast__close" aria-label="Dismiss notification">&times;</button>
+          </div>
         {% endfor %}
-        </ul>
+      </div>
     {% endif %}
 
-    {% block content %}
+    <div class="page-wrapper">
+      {% block content %}{% endblock %}
+    </div>
 
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <strong>StudyHub</strong> — Courses &amp; collaborative study rooms for learners.
+        </div>
+        <div class="site-footer__links">
+          <a href="{% url 'home' %}">Rooms</a>
+          <a href="{% url 'courses' %}">Courses</a>
+          <a href="{% url 'topics' %}">Topics</a>
+          <a href="{% url 'activity' %}">Activity</a>
+        </div>
+      </div>
+    </footer>
 
-    {% endblock %}
-
-    <script src="{% static 'js/script.js' %}"></script>
-  
-</body>
+    <script src="{% static 'js/script.js' %}?v=3"></script>
+  </body>
 </html>

@@ -1,0 +1,68 @@
+{% extends 'main.html' %}
+
+{% block title %}{% if is_edit %}Edit Course{% else %}Create Course{% endif %} — StudyHub{% endblock %}
+
+{% block content %}
+  <main class="create-room layout">
+    <div class="container">
+      <div class="layout__box">
+        <div class="layout__boxHeader">
+          <div class="layout__boxTitle">
+            <a href="{% if is_edit %}{% url 'course-detail' course.id %}{% else %}{% url 'courses' %}{% endif %}" aria-label="Go back">
+              <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M13.723 2.286l-13.723 13.714 13.719 13.714 1.616-1.611-10.96-10.96h27.625v-2.286h-27.625l10.965-10.965-1.616-1.607z"></path>
+              </svg>
+            </a>
+            <h3>{% if is_edit %}Edit Course{% else %}Create New Course{% endif %}</h3>
+          </div>
+        </div>
+        <div class="layout__body">
+          <form class="form" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="form__errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="form__group">
+              <label for="course_topic">Topic *</label>
+              <input
+                required
+                id="course_topic"
+                type="text"
+                maxlength="100"
+                name="topic"
+                list="course-topic-list"
+                value="{% if request.POST.topic %}{{ request.POST.topic }}{% elif course.topic %}{{ course.topic.name }}{% endif %}"
+                placeholder="e.g. Python, C#, JavaScript, SQL"
+              />
+              <datalist id="course-topic-list">
+                {% for topic in topics %}
+                  <option value="{{ topic.name }}"></option>
+                {% endfor %}
+              </datalist>
+            </div>
+
+            {% for field in form %}
+              <div class="form__group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                {{ field }}
+                {% if field.errors %}
+                  <div class="form__errors">{{ field.errors }}</div>
+                {% endif %}
+                {% if field.name == 'study_rooms' %}
+                  <small class="help-text">Optional: hold Ctrl/Cmd to link existing study rooms.</small>
+                {% endif %}
+              </div>
+            {% endfor %}
+
+            <div class="form__action">
+              <a class="nav-btn nav-btn--ghost" href="{% if is_edit %}{% url 'course-detail' course.id %}{% else %}{% url 'courses' %}{% endif %}">Cancel</a>
+              <button class="nav-btn nav-btn--primary" type="submit">{% if is_edit %}Save Changes{% else %}Create Course{% endif %}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock content %}

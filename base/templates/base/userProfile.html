@@ -1,11 +1,12 @@
 {% extends 'main.html' %}
 
+{% block title %}{{ profile_user.display_name }} — StudyHub{% endblock %}
+
 {% block content %}
-  
   <main class="profile-page layout layout--3">
     <div class="container">
       <!-- Topics Start -->
-        {% include 'base/topics_component.html' %}
+      {% include 'base/topics_component.html' %}
       <!-- Topics End -->
 
       <!-- Room List Start -->
@@ -13,38 +14,78 @@
         <div class="profile">
           <div class="profile__avatar">
             <div class="avatar avatar--large active">
-              <img src="{{user.avatar.url}}" />
+              <img src="{{ profile_user.avatar_url }}" alt="{{ profile_user.display_name }}" />
             </div>
           </div>
           <div class="profile__info">
-            <h3>{{ user.username }}</h3>
-            <p>{{ user.username }}</p>
-            {% if request.user == user %}
-              <a href="{% url 'update-user' %}" class="btn btn--main btn--pill">Edit Profile</a>
-            {% endif %}
+            <h3>{{ profile_user.display_name }}</h3>
+            <p>@{{ profile_user.username }}</p>
+            <div class="profile__stats">
+              <span><strong>{{ hosted_count }}</strong> Hosted</span>
+              <span><strong>{{ joined_count }}</strong> Joined</span>
+              <span><strong>{{ enrolled_courses_count }}</strong> Courses</span>
+              <span><strong>{{ message_count }}</strong> Messages</span>
             </div>
+            {% if request.user == profile_user %}
+              <a href="{% url 'update-user' %}" class="nav-btn nav-btn--primary">Edit Profile</a>
+            {% endif %}
+          </div>
           <div class="profile__about">
             <h3>About</h3>
             <p>
-              {{user.bio}}
+              {% if profile_user.bio %}
+                {{ profile_user.bio|linebreaksbr }}
+              {% else %}
+                <span class="muted">No bio added yet.</span>
+              {% endif %}
             </p>
           </div>
         </div>
 
-        <div class="roomList__header">
-          <div>
-            <h2>Study Rooms Hosted by {{ user.username }}</a>
-            </h2>
+        {% if enrolled_courses %}
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <h2>Enrolled Courses</h2>
+                <p>{{ enrolled_courses_count }} active course{{ enrolled_courses_count|pluralize }}</p>
+              </div>
+              <a href="{% url 'courses' %}" class="section-head__link">Browse all &rarr;</a>
+            </div>
+            <div class="mini-course-grid">
+              {% for course in enrolled_courses %}
+                <a href="{% url 'course-detail' course.id %}" class="mini-course-card accent--{{ course.accent_color }}">
+                  <div class="mini-course-card__top">
+                    <span class="pill-badge">{{ course.topic.name|default:"General" }}</span>
+                    <span class="difficulty-badge difficulty--{{ course.difficulty }}">{{ course.get_difficulty_display }}</span>
+                  </div>
+                  <h3>{{ course.title }}</h3>
+                  <div class="mini-course-card__meta">
+                    <span>{{ course.lesson_count }} lesson{{ course.lesson_count|pluralize }}</span>
+                  </div>
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+
+        <div class="feed-controls">
+          <div class="sort-tabs" role="tablist" aria-label="Profile rooms">
+            <a href="{% url 'user-profile' profile_user.id %}?tab=hosted" class="sort-tab{% if tab == 'hosted' %} active{% endif %}">
+              Hosted Rooms ({{ hosted_count }})
+            </a>
+            <a href="{% url 'user-profile' profile_user.id %}?tab=joined" class="sort-tab{% if tab == 'joined' %} active{% endif %}">
+              Joined Rooms ({{ joined_count }})
+            </a>
           </div>
         </div>
+
         {% include 'base/room_component.html' %}
       </div>
       <!-- Room List End -->
 
       <!-- Activities Start -->
-        {% include 'base/activity_component.html' %}
+      {% include 'base/activity_component.html' %}
       <!-- Activities End -->
     </div>
   </main>
-
 {% endblock content %}
