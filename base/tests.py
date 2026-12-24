@@ -249,3 +249,8 @@ class StudyHubTests(TestCase):
 
         call_command('seed_studyhub')
         self.assertEqual(Course.objects.count(), first_count)
+
+    def test_favicon_redirects_to_static(self):
+        res = self.client.get('/favicon.ico')
+        self.assertEqual(res.status_code, 301)
+        self.assertEqual(res['Location'], '/static/images/favicon.ico')

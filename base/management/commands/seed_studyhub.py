@@ -98,12 +98,43 @@ SEED_COURSES = [
     },
 ]
 
+SEED_ROOMS = [
+    {
+        'topic': 'Python',
+        'name': 'Python Beginners Q&A',
+        'description': 'Ask questions about Python syntax, functions, and everyday scripting.',
+    },
+    {
+        'topic': 'Django',
+        'name': 'Django Models, Views & Templates',
+        'description': 'Collaborate on Django ORM queries, forms, authentication, and deployment.',
+    },
+    {
+        'topic': 'Algorithms',
+        'name': 'Daily DSA & Problem Solving',
+        'description': 'Discuss Big-O complexity, two pointers, trees, and interview prep.',
+    },
+]
+
 
 class Command(BaseCommand):
-    help = 'Seed StudyHub with starter topics, courses, and lessons (idempotent).'
+    help = 'Seed StudyHub with starter topics, courses, lessons, and rooms (idempotent).'
 
     def handle(self, *args, **options):
         creator = User.objects.filter(is_superuser=True).first() or User.objects.first()
+
+        if creator and Room.objects.count() == 0:
+            for room_item in SEED_ROOMS:
+                topic = Topic.objects.filter(name__iexact=room_item['topic']).first()
+                if not topic:
+                    topic = Topic.objects.create(name=room_item['topic'])
+                room = Room.objects.create(
+                    host=creator,
+                    topic=topic,
+                    name=room_item['name'],
+                    description=room_item['description'],
+                )
+                room.participants.add(creator)
 
         created_count = 0
         for item in SEED_COURSES:
