@@ -3,31 +3,42 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon" />
+    <meta name="theme-color" content="#063c2a" />
+    <link rel="shortcut icon" href="{% static 'assets/favicon.ico' %}" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="{% static 'styles/style.css' %}" />
-    <title>StudyBuddy - Find study partners around the world!</title>
+    <link rel="stylesheet" href="{% static 'styles/components.css' %}" />
+    <link rel="stylesheet" href="{% static 'styles/colors.css' %}" />
+    <title>{% block title %}StudyBuddy - Find study partners around the world!{% endblock %}</title>
   </head>
 
   <body>
-    
+    <a class="skip-link" href="#main">Skip to content</a>
+
     {% include 'navbar.html' %}
-    
+
     {% if messages %}
-        <ul class="messages">
-        {% for message in messages %}
-        <li>{{ message }}</li>
-        {% endfor %}
-        </ul>
+    <ul class="messages container" aria-live="polite">
+      {% for message in messages %}
+      <li class="message message--{{ message.level_tag }}">
+        <span>{{ message }}</span>
+        <button type="button" aria-label="Dismiss message" onclick="this.parentElement.remove()">&times;</button>
+      </li>
+      {% endfor %}
+    </ul>
     {% endif %}
 
-    {% block content %}
+    <main id="main" class="main container">
+      {% block content %}{% endblock %}
+    </main>
 
-
-    {% endblock %}
+    <footer class="footer">
+      <p>StudyBuddy. Find study partners around the world.</p>
+    </footer>
 
     <script src="{% static 'js/script.js' %}"></script>
-  
-</body>
+  </body>
 </html>

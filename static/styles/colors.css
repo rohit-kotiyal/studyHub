@@ -1,0 +1,65 @@
+/* colors.css - load LAST */
+:root {
+  --bg: #171338;
+  --surface: #231d52;
+  --surface-hover: #322a6e;
+  --line: #463c8c;
+  --text: #f7f5ff;
+  --muted: #bdb6e6;
+  --accent: #ffd166;
+  --pink: #ff6b9d;
+  --cyan: #4dd8e6;
+  --green: #6ee7a0;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 10% 0%, rgb(255 107 157 / 0.3), transparent 35rem),
+    radial-gradient(circle at 90% 20%, rgb(77 216 230 / 0.25), transparent 35rem);
+  background-attachment: fixed;
+}
+
+.header {
+  border-bottom: 3px solid;
+  border-image: linear-gradient(90deg, var(--pink), var(--accent), var(--green), var(--cyan)) 1;
+}
+
+.header__logo h1 {
+  background: linear-gradient(90deg, var(--pink), var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn { border-color: var(--pink); color: var(--pink); }
+.btn--main {
+  border: 0;
+  background: linear-gradient(90deg, var(--pink), var(--accent));
+  color: #2a1030;
+}
+.btn--link { border: 0; color: var(--cyan); }
+
+/* Each room card gets its own color */
+.roomListRoom { --card: var(--pink); border-left: 5px solid var(--card); }
+.roomListRoom:nth-of-type(3n + 2) { --card: var(--cyan); }
+.roomListRoom:nth-of-type(3n) { --card: var(--green); }
+.roomListRoom:hover {
+  border-color: var(--card);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.35);
+}
+.roomListRoom__topic { background: var(--card); color: #171338; font-weight: 700; }
+
+.activities__header,
+.participants__top,
+.room__top,
+.layout__boxHeader {
+  background: linear-gradient(90deg, #5b3fc4, #b0468f);
+}
+
+.topics__list a:hover,
+.topics__list a.active { color: var(--cyan); }
+
+.thread { border-left-color: var(--cyan); }
+.thread:nth-of-type(even) { border-left-color: var(--pink); }
+
+.avatar img { border-color: var(--cyan); }
